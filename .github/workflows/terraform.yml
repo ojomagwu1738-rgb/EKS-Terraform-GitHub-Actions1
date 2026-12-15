@@ -3,6 +3,7 @@ name: Terraform EKS
 on:
   push:
     branches: [development]
+    paths: ["terraform/**", "module/**"]
 
 jobs:
   terraform:
