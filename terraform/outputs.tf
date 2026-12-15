@@ -1,11 +1,7 @@
 output "cluster_name" {
-  value = module.eks.cluster_name
-}
-
-output "cluster_endpoint" {
-  value = module.eks.cluster_endpoint
+  value = "${local.env}-${local.org}-${var.cluster-name}"
 }
 
 output "kubeconfig_command" {
-  value = "aws eks update-kubeconfig --region ${var.region} --name ${module.eks.cluster_name}"
+  value = "aws eks update-kubeconfig --region ${var.aws-region} --name ${local.env}-${local.org}-${var.cluster-name}"
 }
