@@ -40,4 +40,3 @@ variable "admin_principal_arn" {
   default = ""
 }
 
-# test
