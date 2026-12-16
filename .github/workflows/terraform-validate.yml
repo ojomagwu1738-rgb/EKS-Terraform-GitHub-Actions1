@@ -1,4 +1,4 @@
-name: Terraform Validate (pull request)
+name: Terraform Validate
 
 on:
   pull_request:
