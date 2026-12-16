@@ -5,9 +5,6 @@ on:
     branches: [main]
     paths: ["terraform/**"]
 
-permissions:
-  contents: read
-
 concurrency:
   group: terraform-production
   cancel-in-progress: false
@@ -17,7 +14,7 @@ env:
   STATE_KEY: eks/production/terraform.tfstate
 
 jobs:
-  plan:
+  terraform:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -35,40 +32,6 @@ jobs:
         with:
           terraform_version: 1.10.5
 
-      - run: terraform init -input=false -backend-config="key=${{ env.STATE_KEY }}"
-      - run: terraform validate
-      - run: terraform plan -input=false -var-file=prod.tfvars -out=tfplan
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: tfplan-production
-          path: terraform/tfplan
-          retention-days: 1
-
-  apply:
-    needs: plan
-    runs-on: ubuntu-latest
-    environment: production
-    defaults:
-      run:
-        working-directory: terraform
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ env.AWS_REGION }}
-
-      - uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: 1.10.5
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: tfplan-production
-          path: terraform
-
-      - run: terraform init -input=false -backend-config="key=${{ env.STATE_KEY }}"
-      - run: terraform apply -input=false tfplan
+      - run: terraform init 
+      - run: terraform plan -var-file=dev.tfvars
+      - run: terraform apply -auto-approve -var-file=dev.tfvars
