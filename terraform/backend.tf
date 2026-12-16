@@ -1,21 +1,22 @@
 terraform {
-  required_version = ">= 1.9.3"
+  required_version = ">= 1.10"
 
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = ">= 5.80"
+      version = "~> 6.0"
     }
   }
 
   backend "s3" {
-    bucket       = "ojo-eks-tfstate-12345"
-    key          = "eks/terraform.tfstate"
+    bucket       = "ojomagwu-tfstate-eks-2026"
+    key          = "eks/no-modules/terraform.tfstate"
     region       = "eu-north-1"
     use_lockfile = true
+    encrypt      = true
   }
 }
 
 provider "aws" {
-  region = var.aws-region
+  region = var.aws_region
 }
